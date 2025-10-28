@@ -1,0 +1,47 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Courses - College Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white fw-bold"><i class="bi bi-book-fill"></i> Courses</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="table-card">
+            <h4 class="mb-3">All Courses</h4>
+            {% if courses %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Credits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in courses %}
+                        <tr>
+                            <td><strong>{{ course.code }}</strong></td>
+                            <td>{{ course.name }}</td>
+                            <td><span class="badge bg-info">{{ course.department.code }}</span></td>
+                            <td>{{ course.get_semester_display }}</td>
+                            <td><span class="badge bg-success">{{ course.credits }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No courses found. Use the admin panel to add courses.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

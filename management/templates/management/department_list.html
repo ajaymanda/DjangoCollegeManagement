@@ -1,0 +1,49 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Departments - College Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white fw-bold"><i class="bi bi-building"></i> Departments</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="table-card">
+            <h4 class="mb-3">All Departments</h4>
+            {% if departments %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Head of Department</th>
+                            <th>Students</th>
+                            <th>Faculty</th>
+                            <th>Courses</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dept in departments %}
+                        <tr>
+                            <td><strong>{{ dept.code }}</strong></td>
+                            <td>{{ dept.name }}</td>
+                            <td>{{ dept.head_of_department|default:"Not Assigned" }}</td>
+                            <td><span class="badge bg-primary">{{ dept.student_count }}</span></td>
+                            <td><span class="badge bg-success">{{ dept.faculty_count }}</span></td>
+                            <td><span class="badge bg-info">{{ dept.course_count }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No departments found. Use the admin panel to add departments.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

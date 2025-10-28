@@ -1,0 +1,49 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Students - College Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white fw-bold"><i class="bi bi-people-fill"></i> Students</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="table-card">
+            <h4 class="mb-3">All Students</h4>
+            {% if students %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td><strong>{{ student.roll_number }}</strong></td>
+                            <td>{{ student.get_full_name }}</td>
+                            <td>{{ student.email }}</td>
+                            <td><span class="badge bg-info">{{ student.department.code }}</span></td>
+                            <td>{{ student.get_year_display }}</td>
+                            <td>{{ student.phone }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No students found. Use the admin panel to add students.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

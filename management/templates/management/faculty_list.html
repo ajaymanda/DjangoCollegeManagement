@@ -1,0 +1,49 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Faculty - College Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-white fw-bold"><i class="bi bi-person-badge-fill"></i> Faculty</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="table-card">
+            <h4 class="mb-3">All Faculty Members</h4>
+            {% if faculty %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in faculty %}
+                        <tr>
+                            <td><strong>{{ f.employee_id }}</strong></td>
+                            <td>{{ f.get_full_name }}</td>
+                            <td>{{ f.email }}</td>
+                            <td><span class="badge bg-info">{{ f.department.code }}</span></td>
+                            <td>{{ f.get_designation_display }}</td>
+                            <td>{{ f.phone }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No faculty members found. Use the admin panel to add faculty.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
